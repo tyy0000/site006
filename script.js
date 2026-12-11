@@ -493,3 +493,18 @@ if ('IntersectionObserver' in window) {
  });
  matchMedia('(min-width:701px)').addEventListener('change',e=>{if(e.matches)setOpen(false)});
 })();
+
+// Delayed automatic greeting; real replies continue in Telegram.
+(() => {
+ const launch=document.querySelector('.support-launch');
+ const panel=document.querySelector('.support-panel');
+ const close=document.querySelector('.support-close');
+ const badge=document.querySelector('.support-badge');
+ if(!launch||!panel||!close||!badge)return;
+ let interacted=false;
+ function setOpen(open){panel.hidden=!open;launch.setAttribute('aria-expanded',String(open));if(open)badge.hidden=true;}
+ launch.addEventListener('click',()=>{interacted=true;setOpen(panel.hidden)});
+ close.addEventListener('click',()=>{interacted=true;setOpen(false);launch.focus()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){interacted=true;setOpen(false);launch.focus()}});
+ setTimeout(()=>{if(!interacted){setOpen(true);badge.hidden=false;}},5000);
+})();

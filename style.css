@@ -1204,3 +1204,20 @@ a:focus-visible, button:focus-visible { outline:3px solid #e8bb73; outline-offse
  .header .menu-link:hover{background:#d5b47c16}
  .menu-backdrop:not([hidden]){background:#0004;backdrop-filter:none}
 }
+
+/* Fixed greeting widget */
+.support-widget{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;font-family:'Manrope',sans-serif}
+.support-launch{display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin-left:auto;border:1px solid #edc785;border-radius:50%;background:linear-gradient(135deg,#f1d39b,#bb853c);color:#28180f;box-shadow:0 6px 24px #0006;cursor:pointer;position:relative;transition:transform .2s}
+.support-launch:hover{transform:translateY(-2px)}
+.support-badge{position:absolute;top:-2px;right:-2px;background:#a21c30;border:2px solid #17110e;border-radius:50%;min-width:22px;height:22px;font:700 12px/18px 'Manrope',sans-serif;color:white}
+.support-badge[hidden],.support-panel[hidden]{display:none}
+.support-panel{width:330px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 110px);overflow:auto;margin-bottom:12px;border:1px solid #b78a50;border-radius:18px;background:#201812;color:#f5e8d1;box-shadow:0 14px 50px #0008;animation:support-in .25s ease-out}
+.support-heading{display:flex;align-items:center;justify-content:space-between;padding:18px 16px;border-bottom:1px solid #b78a5033}
+.support-heading strong{font-size:15px}.support-heading small{display:block;font-size:11px;color:#c1ab8b;margin-top:4px}
+.support-close{background:transparent;border:0;color:#e3c69d;font-size:28px;width:36px;height:36px;cursor:pointer}
+.support-messages{padding:16px}.support-bubble{margin:0;padding:14px;border-radius:4px 14px 14px;background:#3a2a1c;font-size:14px;line-height:1.6}
+.support-note{display:block;margin-top:9px;color:#b9a182;font-size:10px;line-height:1.5}
+.support-reply{display:block;margin:0 16px 16px;padding:13px;border-radius:10px;background:#e4bd7b;color:#28180f;text-align:center;text-decoration:none;font-size:13px;font-weight:800}
+@keyframes support-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.support-widget{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.support-launch{width:52px;height:52px}.support-panel{width:310px}}
+@media(prefers-reduced-motion:reduce){.support-panel{animation:none}}
