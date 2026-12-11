@@ -465,3 +465,31 @@ if ('IntersectionObserver' in window) {
 } else {
   document.querySelectorAll('.about-card, .match-quiz, .match-result, .final-cta-inner').forEach(el => el.classList.add('is-visible'));
 }
+
+// Mobile drawer: toggle, backdrop, Escape and focus return.
+(() => {
+ const toggle=document.querySelector('.menu-toggle');
+ const menu=document.querySelector('#mobile-menu');
+ const backdrop=document.querySelector('.menu-backdrop');
+ if(!toggle||!menu||!backdrop)return;
+ function setOpen(open){
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');
+  menu.classList.toggle('is-open',open);
+  document.body.classList.toggle('menu-open',open);
+  backdrop.hidden=!open;
+ }
+ toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+ backdrop.addEventListener('click',()=>setOpen(false));
+ menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setOpen(false)));
+ document.addEventListener('keydown',e=>{
+  if(toggle.getAttribute('aria-expanded')!=='true')return;
+  if(e.key==='Escape'){setOpen(false);toggle.focus();}
+  if(e.key==='Tab'){
+   const links=[toggle,...menu.querySelectorAll('a')];
+   if(e.shiftKey&&document.activeElement===links[0]){e.preventDefault();links.at(-1).focus();}
+   else if(!e.shiftKey&&document.activeElement===links.at(-1)){e.preventDefault();toggle.focus();}
+  }
+ });
+ matchMedia('(min-width:701px)').addEventListener('change',e=>{if(e.matches)setOpen(false)});
+})();

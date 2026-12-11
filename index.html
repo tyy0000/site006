@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Хороший выбор</title>
-    <link rel="stylesheet" href="style.css?v=9">
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20261211">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 </head>
 <body>
     
 
     <header class="header">
         <h3>Правильный выбор</h3>
-        <nav class="menu">
+        <button class="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+        <nav class="menu" id="mobile-menu" aria-label="Навигация">
             <a class="menu-link" href="#hero">Главная</a>
             <a class="menu-link" href="#about">Обо мне</a>
             <a class="menu-link" href="#match-test">Совместимость</a>
@@ -20,6 +21,7 @@
         </nav>
 
     </header>
+<button class="menu-backdrop" type="button" aria-label="Закрыть меню" hidden></button>
 
 <main>
 
@@ -29,12 +31,12 @@
         Возможно,<br> 
         твое лучшее <span class="hero-accent">решение</span>
     </h1>
-    <img class="tochno" src="tochno.png" alt="">
-    <img class="pngHero" src="shapka.png" alt="">
-    <img class="pngHero2" src="shapkaDop.png" alt="">
+    <img class="tochno" src="tochno.webp" alt="">
+    <img class="pngHero" src="shapka.webp" alt="">
+    <img class="pngHero2" src="shapkaDop.webp" alt="">
 
     <div class="paper">
-    <img class="pngBlance" src="blance.png" alt="">
+    <img class="pngBlance" src="blance.webp" alt="">
 
     <h3 class="blanckName">Со мной:</h3>
 
@@ -46,7 +48,7 @@
     </ul>
 </div>
 
-    <img class="pngStrela" src="strelka.png" alt="">
+    <img class="pngStrela" src="strelka.webp" alt="">
 
     <div class="hero-buttons">
     <a href="#about" class="hero-button">
@@ -57,7 +59,7 @@
         Записаться на свидание
     </a>
     </div>
-    <img class="pngPodjerk" src="podjerk.png" alt="">
+    <img class="pngPodjerk" src="podjerk.webp" alt="">
 
     <div class="love-meter">
 
@@ -76,28 +78,28 @@
 
   <section class="about" id="about">
 
-    <img class="block2PNG" src="block2.png" alt="">
+    <img class="block2PNG" src="block2.webp" alt="">
 
     <div class="about-grid">
 
         <div class="about-card card1">
-            <img src="about1.png" alt="Серьёзный"><p class="caption">Когда пытаюсь произвести впечатление</p>
+            <img src="about1.webp" alt="Серьёзный"><p class="caption">Когда пытаюсь произвести впечатление</p>
         </div>
 
         <div class="about-card card2">
-            <img src="about2.png" alt="Весёлый"><p class="caption">Когда уже можно быть собой</p>
+            <img src="about2.webp" alt="Весёлый"><p class="caption">Когда уже можно быть собой</p>
         </div>
 
         <div class="about-card card3">
-            <img src="about3.png" alt="Повседневный"><p class="caption">Я без макияжа</p>
+            <img src="about3.webp" alt="Повседневный"><p class="caption">Я без макияжа</p>
         </div>
 
         <div class="about-card card4">
-            <img src="about4.png" alt="Удивлённый"><p class="caption">Когда узнаю, что ты свободна</p>
+            <img src="about4.webp" alt="Удивлённый"><p class="caption">Когда узнаю, что ты свободна</p>
         </div>
 
         <div class="about-card card5">
-            <img src="about5.png" alt="Послушный"><p class="caption">Когда нужно понести твои вещи</p>
+            <img src="about5.webp" alt="Послушный"><p class="caption">Когда нужно понести твои вещи</p>
         </div>
         
 
@@ -193,7 +195,7 @@
 
 </main>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261211"></script>
 
 </body>
 </html>
