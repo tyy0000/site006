@@ -1,0 +1,467 @@
+document.addEventListener("DOMContentLoaded", () => {
+
+    const questions = [
+        {
+            question: "Как выглядит твоё идеальное свидание?",
+            category: "dates",
+            answers: [
+                { text: "Уютный вечер дома", points: 3 },
+                { text: "Романтический ужин", points: 4 },
+                { text: "Спонтанное приключение", points: 2 },
+                { text: "Прогулка по городу", points: 4 }
+            ]
+        },
+        {
+            question: "Если я опоздаю на пять минут, ты…",
+            category: "communication",
+            answers: [
+                { text: "Закажу себе кофе", points: 4 },
+                { text: "Напишу «ты где?»", points: 3 },
+                { text: "Уйду в закат", points: 1 },
+                { text: "Тоже опоздаю", points: 3 }
+            ]
+        },
+        {
+            question: "Что важнее в отношениях?",
+            category: "values",
+            answers: [
+                { text: "Честность", points: 4 },
+                { text: "Чувство юмора", points: 4 },
+                { text: "Личное пространство", points: 4 },
+                { text: "Красивые фотографии", points: 2 }
+            ]
+        },
+        {
+            question: "Как проведём свободную субботу?",
+            category: "interests",
+            answers: [
+                { text: "Поедем в новое место", points: 4 },
+                { text: "Кино и вкусная еда", points: 4 },
+                { text: "Будем спать до обеда", points: 3 },
+                { text: "Пойдём по магазинам", points: 2 }
+            ]
+        },
+        {
+            question: "Как относишься к глупым шуткам?",
+            category: "communication",
+            answers: [
+                { text: "Смеюсь даже над плохими", points: 4 },
+                { text: "Отвечаю ещё хуже", points: 4 },
+                { text: "Терплю из вежливости", points: 2 },
+                { text: "Каким шуткам?", points: 1 }
+            ]
+        },
+        {
+            question: "Кто выбирает место свидания?",
+            category: "dates",
+            answers: [
+                { text: "Ты удивишь меня", points: 4 },
+                { text: "Решим вместе", points: 4 },
+                { text: "Я всё организую", points: 3 },
+                { text: "Подбросим монетку", points: 3 }
+            ]
+        },
+        {
+            question: "Что делать, если планы внезапно поменялись?",
+            category: "values",
+            answers: [
+                { text: "Придумаем новые", points: 4 },
+                { text: "Обсудим спокойно", points: 4 },
+                { text: "Буду немного ворчать", points: 2 },
+                { text: "Отменю всё", points: 1 }
+            ]
+        },
+        {
+            question: "И последний вопрос: второе свидание?",
+            category: "interests",
+            answers: [
+                { text: "Да, если будет искра", points: 4 },
+                { text: "Сначала переживём первое", points: 4 },
+                { text: "Если будет вкусная еда", points: 3 },
+                { text: "Посмотрим по настроению", points: 3 }
+            ]
+        }
+    ];
+
+
+    // ЭЛЕМЕНТЫ HTML
+
+    const matchTest = document.querySelector(".match-test");
+
+    if (!matchTest) return;
+
+    const progressText = matchTest.querySelector(".match-progress-text");
+    const progressFill = matchTest.querySelector(".match-progress-fill");
+    const questionTitle = matchTest.querySelector(".match-question");
+    const optionsContainer = matchTest.querySelector(".match-options");
+
+    const nextButton = matchTest.querySelector(".match-next");
+    const restartButton = matchTest.querySelector(".match-restart");
+
+    const resultBlock = matchTest.querySelector(".match-result");
+    const scoreElement = matchTest.querySelector(".match-score");
+    const resultDescription = matchTest.querySelector(".match-result-description");
+    const resultNote = matchTest.querySelector(".match-result-note");
+
+    const metrics = matchTest.querySelectorAll(".match-metric");
+
+    const requiredElements = [
+        progressText,
+        progressFill,
+        questionTitle,
+        optionsContainer,
+        nextButton,
+        restartButton,
+        resultBlock,
+        scoreElement,
+        resultDescription
+    ];
+
+    if (requiredElements.some(element => !element)) {
+        console.error("Не найдены необходимые элементы теста совместимости.");
+        return;
+    }
+
+
+    // СОСТОЯНИЕ ТЕСТА
+
+    let currentQuestion = 0;
+    let selectedAnswer = null;
+    let userAnswers = [];
+
+    let scoreAnimationFrame = null;
+    let displayedScore = 0;
+
+    const categories = [
+        "values",
+        "interests",
+        "communication",
+        "dates"
+    ];
+
+
+    // ОБНОВЛЕНИЕ ПРОЦЕНТОВ В РЕАЛЬНОМ ВРЕМЕНИ
+
+    function updateLiveResult() {
+
+        const categoryScores = {};
+
+        categories.forEach(category => {
+
+            let points = 0;
+            let count = 0;
+
+            questions.forEach((question, questionIndex) => {
+
+                if (
+                    question.category !== category ||
+                    userAnswers[questionIndex] == null
+                ) {
+                    return;
+                }
+
+                const answerIndex = userAnswers[questionIndex];
+
+                points += question.answers[answerIndex].points;
+                count++;
+
+            });
+
+            categoryScores[category] = count
+                ? Math.round((points / (count * 4)) * 100)
+                : null;
+
+        });
+
+
+        // ОБЩИЙ ПРОЦЕНТ
+
+        const answered = userAnswers.filter(
+            answer => answer != null
+        ).length;
+
+        const totalPoints = questions.reduce((sum, question, index) => {
+
+            const answerIndex = userAnswers[index];
+
+            if (answerIndex == null) return sum;
+
+            return sum + question.answers[answerIndex].points;
+
+        }, 0);
+
+        const targetScore = answered
+            ? Math.round((totalPoints / (answered * 4)) * 100)
+            : 0;
+
+
+        // АНИМАЦИЯ ПРОЦЕНТОВ
+
+        if (scoreAnimationFrame !== null) {
+            cancelAnimationFrame(scoreAnimationFrame);
+        }
+
+        const startScore = displayedScore;
+        const startTime = performance.now();
+
+        function animateScore(now) {
+
+            const progress = Math.min(
+                (now - startTime) / 450,
+                1
+            );
+
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            displayedScore = Math.round(
+                startScore + (targetScore - startScore) * eased
+            );
+
+            scoreElement.textContent = `${displayedScore}%`;
+
+            scoreElement.style.background = `
+                radial-gradient(
+                    circle,
+                    #30281e 57%,
+                    transparent 58%
+                ),
+                conic-gradient(
+                    #c9a46a ${displayedScore}%,
+                    #484039 ${displayedScore}%
+                )
+            `;
+
+            if (progress < 1) {
+                scoreAnimationFrame = requestAnimationFrame(animateScore);
+            } else {
+                scoreAnimationFrame = null;
+            }
+
+        }
+
+        scoreAnimationFrame = requestAnimationFrame(animateScore);
+
+
+        // ПОКАЗАТЕЛИ ПО КАТЕГОРИЯМ
+
+        metrics.forEach((metric, index) => {
+
+            const valueElement = metric.querySelector("span:last-child");
+
+            if (!valueElement) return;
+
+            const category = categories[index];
+
+            if (!category) return;
+
+            const score = categoryScores[category];
+
+            valueElement.textContent = score === null
+                ? "—"
+                : `${score}%`;
+
+        });
+
+
+        // ТЕКСТ РЕЗУЛЬТАТА
+
+        if (answered === 0) {
+
+            resultDescription.textContent =
+                "Выбери ответ — и узнаем, насколько мы совпадаем.";
+
+        } else if (answered < questions.length) {
+
+            resultDescription.textContent =
+                `Ответов: ${answered} из ${questions.length}. Совместимость обновляется.`;
+
+        } else if (targetScore >= 85) {
+
+            resultDescription.textContent =
+                "Кажется, у нас есть повод встретиться!";
+
+        } else if (targetScore >= 65) {
+
+            resultDescription.textContent =
+                "Неплохо! Первое свидание всё решит.";
+
+        } else {
+
+            resultDescription.textContent =
+                "Противоположности тоже притягиваются 😉";
+
+        }
+
+        if (resultNote) {
+
+            resultNote.textContent = answered === questions.length
+                ? "Шуточный тест для знакомства, а не научная оценка совместимости."
+                : "Предварительный результат по выбранным ответам.";
+
+        }
+
+    }
+
+
+    // ПОКАЗ ВОПРОСА
+
+    function showQuestion() {
+
+        const question = questions[currentQuestion];
+
+        selectedAnswer = userAnswers[currentQuestion] ?? null;
+
+        progressText.textContent =
+            `Вопрос ${currentQuestion + 1} из ${questions.length}`;
+
+        progressFill.style.width =
+            `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+        questionTitle.textContent = question.question;
+
+        optionsContainer.innerHTML = "";
+
+        question.answers.forEach((answer, index) => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "match-option";
+            button.textContent = answer.text;
+
+            if (selectedAnswer === index) {
+                button.classList.add("selected");
+            }
+
+            button.setAttribute(
+                "aria-pressed",
+                String(selectedAnswer === index)
+            );
+
+            button.addEventListener("click", () => {
+
+                selectedAnswer = index;
+
+                // СОХРАНЯЕМ ОТВЕТ СРАЗУ
+
+                userAnswers[currentQuestion] = index;
+
+                // Процент обновляется после нажатия «Дальше»
+
+                // ПОДСВЕТКА ВЫБРАННОГО ОТВЕТА
+
+                const allButtons =
+                    optionsContainer.querySelectorAll(".match-option");
+
+                allButtons.forEach((item, buttonIndex) => {
+
+                    const isSelected = buttonIndex === index;
+
+                    item.classList.toggle("selected", isSelected);
+
+                    item.setAttribute(
+                        "aria-pressed",
+                        String(isSelected)
+                    );
+
+                });
+
+                nextButton.disabled = false;
+
+            });
+
+            optionsContainer.appendChild(button);
+
+        });
+
+        nextButton.disabled = selectedAnswer === null;
+
+        nextButton.textContent =
+            currentQuestion === questions.length - 1
+                ? "Завершить тест →"
+                : "Дальше →";
+
+    }
+
+
+    // ЗАВЕРШЕНИЕ ТЕСТА
+
+    function showResult() {
+
+        updateLiveResult();
+        resultBlock.hidden = false;
+        resultBlock.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        nextButton.disabled = true;
+        nextButton.textContent = "Тест завершён ✓";
+
+    }
+
+
+    // КНОПКА «ДАЛЬШЕ»
+
+    nextButton.addEventListener("click", () => {
+
+        if (selectedAnswer === null) return;
+
+        userAnswers[currentQuestion] = selectedAnswer;
+
+        if (currentQuestion < questions.length - 1) {
+
+            currentQuestion++;
+
+            showQuestion();
+
+        } else {
+
+            showResult();
+
+        }
+
+    });
+
+
+    // КНОПКА «ПРОЙТИ ЗАНОВО»
+
+    restartButton.addEventListener("click", () => {
+
+        currentQuestion = 0;
+        selectedAnswer = null;
+        userAnswers = [];
+
+        resultBlock.hidden = true;
+        updateLiveResult();
+
+        showQuestion();
+
+        matchTest.querySelector(".match-quiz").scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+
+    });
+
+
+    // ЗАПУСК ТЕСТА
+
+    resultBlock.hidden = true;
+
+    updateLiveResult();
+
+    showQuestion();
+
+});
+// Плавное появление блоков при прокрутке
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.about-card, .match-quiz, .match-result, .final-cta-inner').forEach(el => revealObserver.observe(el));
+} else {
+  document.querySelectorAll('.about-card, .match-quiz, .match-result, .final-cta-inner').forEach(el => el.classList.add('is-visible'));
+}
