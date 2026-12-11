@@ -63,7 +63,7 @@ nav {
    ГЛАВНАЯ ФОТОГРАФИЯ
 ========================================== */
 
-.webpHero {
+.pngHero {
     display: block;
     width: 100%;
     height: 100%;
@@ -76,7 +76,7 @@ nav {
    НАДПИСЬ "ЭТО Я, АНДРЕЙ"
 ========================================== */
 
-.webpHero2 {
+.pngHero2 {
     position: absolute;
 
     top: 50px;
@@ -205,7 +205,7 @@ nav {
    ПЕРВАЯ СТРЕЛКА
 ========================================== */
 
-.webpStrela {
+.pngStrela {
     position: absolute;
 
     width: 15%;
@@ -220,7 +220,7 @@ nav {
 
 /* ВТОРАЯ СТРЕЛКА*/
 
-.webpPodjerk {
+.pngPodjerk {
     position: absolute;
 
     width: 155%;
@@ -892,10 +892,10 @@ body { overflow-x: hidden; }
 .card5 .caption { transform: rotate(-6deg); }
 
 /* Декоративные PNG в hero на компьютере */
-.webpHero2 { right: 18%; }
+.pngHero2 { right: 18%; }
 .tochno { left: 42%; top: 48%; }
-.webpStrela { left: 40%; top: 64%; }
-.webpPodjerk { left: 31%; top: 58%; }
+.pngStrela { left: 40%; top: 64%; }
+.pngPodjerk { left: 31%; top: 58%; }
 
 /* Телефон и узкое окно */
 @media (max-width: 1000px) {
@@ -924,7 +924,7 @@ body { overflow-x: hidden; }
     overflow: hidden;
     border-inline: 1px solid #302a25;
   }
-  .hero .webpHero { object-position: 78% center; }
+  .hero .pngHero { object-position: 78% center; }
   .hero .paper { display: none; }
   .hero .nameHero {
     left: 5vw;
@@ -932,7 +932,7 @@ body { overflow-x: hidden; }
     width: 47vw;
     font-size: clamp(28px, 7vw, 42px);
   }
-  .hero .webpHero2 {
+  .hero .pngHero2 {
     display: block;
     right: calc(8% + 15px);
     top: 19%;
@@ -946,14 +946,14 @@ body { overflow-x: hidden; }
     width: 10vw;
     max-width: 105px;
   }
-  .hero .webpPodjerk {
+  .hero .pngPodjerk {
     display: block;
     left: 28%;
     top: 45%;
     width: 25vw;
     max-width: 110px;
   }
-  .hero .webpStrela { display: none; }
+  .hero .pngStrela { display: none; }
   .hero .hero-buttons {
     left: 5vw;
     right: 5vw;
@@ -1007,11 +1007,11 @@ body { overflow-x: hidden; }
   .card5 .caption { left:6%; right:5%; bottom:7%; }
 }
 @media (max-width:1000px) {
-  .hero .webpPodjerk { left:39%; top:46%; width:18vw; max-width:88px; }
+  .hero .pngPodjerk { left:39%; top:46%; width:18vw; max-width:88px; }
   .hero .hero-buttons { gap:10px; bottom:28px; }
   .hero .hero-button { min-height:52px; padding:14px 12px; border-radius:11px; font-size:clamp(13px,3.4vw,17px); font-weight:700; box-shadow:0 6px 16px rgba(0,0,0,.28); }
 }
-@media (max-width:520px) { .hero .webpPodjerk { left:7%; top:48%; width:30vw; } }
+@media (max-width:520px) { .hero .pngPodjerk { left:7%; top:48%; width:30vw; } }
 
 @media (max-width: 520px) {
   .card1 .caption { left:4%; right:4%; bottom:4%; }
