@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Хороший выбор</title>
-    <link rel="stylesheet" href="style.css?v=20261211d">
+    <link rel="stylesheet" href="style.css?v=20261211f">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -23,6 +23,10 @@
     </header>
 <button class="menu-backdrop" type="button" aria-label="Закрыть меню" hidden></button>
 
+<section class="ad-strip" aria-label="Рекламный баннер">
+  <!-- Заменить содержимое ad-banner на ссылку с рекламным изображением. -->
+  <div class="ad-banner"><span class="ad-label">Реклама</span><span class="ad-placeholder">Здесь скоро появится кое-что интересное</span><span class="ad-spark" aria-hidden="true">✦</span></div>
+</section>
 <main>
 
   <section class="hero" id="hero">
@@ -195,12 +199,17 @@
 
 </main>
 
-    <script defer src="script.js?v=20261211e"></script>
+    <script defer src="script.js?v=20261211f"></script>
 
 <aside class="support-widget" aria-label="Чат с Андреем">
   <section class="support-panel" id="support-panel" hidden aria-label="Андрей на связи">
-    <header class="support-heading"><div><strong>Андрей на связи</strong><small>Обычно отвечаю в Telegram</small></div><button class="support-close" type="button" aria-label="Закрыть чат">×</button></header>
-    <div class="support-messages" aria-live="polite"><p class="support-bubble">Привет, как у тебя дела? 👋<br>Я уже не могу дождаться, когда ты напишешь 😊</p><small class="support-note">Автоматическое приветствие от Андрея</small></div>
+    <header class="support-heading"><div class="support-person"><span class="support-avatar" aria-hidden="true">А</span><div><strong>Андрей</strong><small>Техподдержка свиданий · Telegram</small></div></div><button class="support-close" type="button" aria-label="Закрыть чат">×</button></header>
+    <div class="support-messages" aria-live="polite">
+      <span class="support-day">Сегодня</span>
+      <div class="support-bubble">Привет, как у тебя дела? 👋<time class="support-time"></time></div>
+      <div class="support-bubble">Я уже не могу дождаться, когда ты напишешь 😊<time class="support-time"></time></div>
+      <small class="support-note">Это автоматическое приветствие. Переписка со мной — в Telegram.</small>
+    </div>
     <a class="support-reply" href="https://t.me/eufrest" target="_blank" rel="noopener">Ответить в Telegram ↗</a>
   </section>
   <button class="support-launch" type="button" aria-controls="support-panel" aria-expanded="false" aria-label="Открыть чат с Андреем"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l-3 2v-10a9 9 0 0 1 18 0Z"/><path d="M7 11h10M7 15h6"/></svg><span class="support-badge" hidden>1</span></button>

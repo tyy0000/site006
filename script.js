@@ -494,17 +494,25 @@ if ('IntersectionObserver' in window) {
  matchMedia('(min-width:701px)').addEventListener('change',e=>{if(e.matches)setOpen(false)});
 })();
 
-// Delayed automatic greeting; real replies continue in Telegram.
+// The greeting notifies without opening the conversation.
 (() => {
  const launch=document.querySelector('.support-launch');
  const panel=document.querySelector('.support-panel');
  const close=document.querySelector('.support-close');
  const badge=document.querySelector('.support-badge');
  if(!launch||!panel||!close||!badge)return;
- let interacted=false;
- function setOpen(open){panel.hidden=!open;launch.setAttribute('aria-expanded',String(open));if(open)badge.hidden=true;}
- launch.addEventListener('click',()=>{interacted=true;setOpen(panel.hidden)});
- close.addEventListener('click',()=>{interacted=true;setOpen(false);launch.focus()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){interacted=true;setOpen(false);launch.focus()}});
- setTimeout(()=>{if(!interacted){setOpen(true);badge.hidden=false;}},5000);
+ let opened=false;
+ const clock=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(new Date());
+ document.querySelectorAll('.support-time').forEach(time=>{time.textContent=clock;time.dateTime=new Date().toISOString()});
+ function setOpen(open){
+  panel.hidden=!open;
+  launch.setAttribute('aria-expanded',String(open));
+  if(open){opened=true;badge.hidden=true;launch.classList.remove('has-unread');launch.setAttribute('aria-label','Открыть чат с Андреем');}
+ }
+ launch.addEventListener('click',()=>setOpen(panel.hidden));
+ close.addEventListener('click',()=>{setOpen(false);launch.focus()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){setOpen(false);launch.focus()}});
+ setTimeout(()=>{
+  if(!opened){badge.hidden=false;badge.textContent='2';launch.classList.add('has-unread');launch.setAttribute('aria-label','Открыть чат: 2 новых сообщения от Андрея');}
+ },5000);
 })();

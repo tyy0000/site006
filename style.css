@@ -1221,3 +1221,22 @@ a:focus-visible, button:focus-visible { outline:3px solid #e8bb73; outline-offse
 @keyframes support-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){.support-widget{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.support-launch{width:52px;height:52px}.support-panel{width:310px}}
 @media(prefers-reduced-motion:reduce){.support-panel{animation:none}}
+
+/* Conversation layout and quiet unread notification */
+.support-panel{width:340px;background:#191613}
+.support-person{display:flex;align-items:center;gap:10px}
+.support-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#d9b675,#8f632e);color:#24190e;font-weight:800;flex-shrink:0}
+.support-messages{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:radial-gradient(ellipse at top right,#45322044,transparent 70%);padding:16px;min-height:180px}
+.support-day{align-self:center;font-size:10px;background:#ffffff0b;padding:4px 10px;border-radius:20px;color:#b9a98e;margin-bottom:4px}
+.support-bubble{max-width:92%;font-size:13px;line-height:1.55;border-radius:12px 12px 12px 3px;padding:10px 12px;background:#3a2c20;box-shadow:0 2px 6px #0002}
+.support-time{display:block;text-align:right;font-size:9px;color:#bda786;line-height:1.1;margin-top:5px}
+.support-note{margin-top:4px;font-size:10px;line-height:1.5}
+.support-launch.has-unread{animation:unread-pulse 2s ease-in-out infinite}
+@keyframes unread-pulse{0%,100%{box-shadow:0 6px 24px #0006,0 0 0 0 #e5ba7044}50%{box-shadow:0 6px 24px #0006,0 0 0 9px #e5ba7000}}
+.ad-strip{padding:10px 20px;background:#13110e;border-bottom:1px solid #d5b47c22}
+.ad-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;min-height:90px;margin:0 auto;padding:18px 24px;border:1px dashed #b88a4b77;border-radius:12px;background:linear-gradient(110deg,#35271b,#171410);color:#cbb18a;overflow:hidden}
+.ad-label{font:500 9px 'Manrope',sans-serif;text-transform:uppercase;letter-spacing:.13em;position:absolute;top:7px;left:12px;color:#9e8869}
+.ad-placeholder{font:500 13px/1.4 'Manrope',sans-serif}.ad-spark{font-size:28px;color:#c69d60}
+.ad-banner img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:700px){.ad-strip{padding:8px 12px}.ad-banner{min-height:76px;padding:22px 14px 12px}.ad-placeholder{font-size:11px}.support-panel{width:310px;max-height:calc(100dvh - 110px)}}
+@media(prefers-reduced-motion:reduce){.support-launch.has-unread{animation:none}}
