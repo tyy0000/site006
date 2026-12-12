@@ -1255,6 +1255,9 @@ a:focus-visible, button:focus-visible { outline:3px solid #e8bb73; outline-offse
 /* Slim advertisement strip */
 .ad-strip{padding:5px 12px}
 .ad-carousel{max-width:1200px;border-radius:7px;background:linear-gradient(90deg,#18120d,#3b291a,#18120d)}
-.ad-slide img{height:90px;width:100%;aspect-ratio:auto;object-fit:fill}
+.ad-slide img{height:90px;width:100%;aspect-ratio:auto;object-fit:cover}
 .ad-tag{font-size:7px;top:4px;left:5px}
 @media(max-width:700px){.ad-strip{padding:4px 8px}.ad-slide img{height:60px}.ad-carousel{border-radius:6px}}
+
+/* Reduce mobile enlargement; never squash banner artwork. */
+@media(max-width:700px){.hero{height:570px;min-height:570px}.hero .pngHero{object-fit:cover;object-position:78% center}.ad-slide img{object-fit:cover;object-position:center}}
