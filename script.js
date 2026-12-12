@@ -523,7 +523,7 @@ if ('IntersectionObserver' in window) {
  if(slides.length<2)return;
  let current=0;
  setInterval(()=>{
-  if(document.hidden||document.querySelector('.ad-carousel:hover'))return;
+  if(document.hidden||(matchMedia('(hover: hover)').matches&&document.querySelector('.ad-carousel:hover')))return;
   slides[current].classList.remove('is-active');
   current=(current+1)%slides.length;
   slides[current].classList.add('is-active');
