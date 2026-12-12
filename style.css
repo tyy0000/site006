@@ -2664,3 +2664,10 @@ a:focus-visible, button:focus-visible {
     .compatibility .match-options { grid-template-columns: 1fr; gap: 8px; }
     .compatibility .match-option { min-height: 52px; font-size: 13px; }
 }
+
+/* Keep desktop columns when the result panel is hidden. */
+@media (min-width: 761px) {
+    .match-test.compatibility:has(.match-result[hidden]) {
+        grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    }
+}
