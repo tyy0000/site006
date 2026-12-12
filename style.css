@@ -2481,10 +2481,7 @@ a:focus-visible, button:focus-visible {
 
 @media(max-width:700px) {
 
-.ad-banner {
-        min-height:76px;
-        padding:22px 14px 12px;
-    }
+
 
 .support-panel {
         width:310px;
@@ -2511,21 +2508,9 @@ a:focus-visible, button:focus-visible {
 
 }
 
-@media(max-width:700px) {
 
-.ad-carousel {
-        border-radius:8px;
-    }
 
-}
 
-@media(max-width:700px) {
-
-.ad-slide img {
-        height:60px;
-    }
-
-}
 
 /* Reduce mobile enlargement; never squash banner artwork. */
 @media(max-width:700px) {
