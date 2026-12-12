@@ -2718,7 +2718,7 @@ a:focus-visible, button:focus-visible {
 
 @media (max-width: 700px) {
     .hero-best .word-note {
-        left: calc(100% + 6px);
+        left: calc(100% - 4px);
         right: auto;
         bottom: 60%;
     }
