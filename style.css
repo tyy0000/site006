@@ -2588,3 +2588,14 @@ a:focus-visible, button:focus-visible {
         animation: none;
     }
 }
+
+/* Desktop advertising: compact, proportional and centered. */
+@media (min-width: 701px) {
+    .ad-strip {
+        padding: 8px 24px;
+    }
+
+    .ad-carousel {
+        max-width: 720px;
+    }
+}
