@@ -516,3 +516,16 @@ if ('IntersectionObserver' in window) {
   if(!opened){badge.hidden=false;badge.textContent='2';launch.classList.add('has-unread');launch.setAttribute('aria-label','Открыть чат: 2 новых сообщения от Андрея');}
  },5000);
 })();
+
+// Add more .ad-slide links to enable automatic rotation.
+(() => {
+ const slides=[...document.querySelectorAll('.ad-slide')];
+ if(slides.length<2)return;
+ let current=0;
+ setInterval(()=>{
+  if(document.hidden||document.querySelector('.ad-carousel:hover'))return;
+  slides[current].classList.remove('is-active');
+  current=(current+1)%slides.length;
+  slides[current].classList.add('is-active');
+ },7000);
+})();

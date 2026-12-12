@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Хороший выбор</title>
-    <link rel="stylesheet" href="style.css?v=20261211f">
+    <link rel="stylesheet" href="style.css?v=20261212a">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -23,9 +23,13 @@
     </header>
 <button class="menu-backdrop" type="button" aria-label="Закрыть меню" hidden></button>
 
-<section class="ad-strip" aria-label="Рекламный баннер">
-  <!-- Заменить содержимое ad-banner на ссылку с рекламным изображением. -->
-  <div class="ad-banner"><span class="ad-label">Реклама</span><span class="ad-placeholder">Здесь скоро появится кое-что интересное</span><span class="ad-spark" aria-hidden="true">✦</span></div>
+<section class="ad-strip" aria-label="Рекламные баннеры">
+  <div class="ad-carousel">
+    <a class="ad-slide is-active" href="https://t.me/eufrest" target="_blank" rel="noopener" aria-label="Андрей ищет дом — написать Андрею в Telegram">
+      <img src="ad-home.webp" width="1600" height="533" alt="Андрей ищет дом. Приучен к порядку, питается самостоятельно. Ласковый, домашний. Забрать домой." decoding="async">
+    </a>
+    <span class="ad-tag">Реклама</span>
+  </div>
 </section>
 <main>
 
@@ -199,7 +203,7 @@
 
 </main>
 
-    <script defer src="script.js?v=20261211f"></script>
+    <script defer src="script.js?v=20261212a"></script>
 
 <aside class="support-widget" aria-label="Чат с Андреем">
   <section class="support-panel" id="support-panel" hidden aria-label="Андрей на связи">
