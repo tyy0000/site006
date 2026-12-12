@@ -219,17 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             scoreElement.textContent = `${displayedScore}%`;
 
-            scoreElement.style.background = `
-                radial-gradient(
-                    circle,
-                    #30281e 57%,
-                    transparent 58%
-                ),
-                conic-gradient(
-                    #c9a46a ${displayedScore}%,
-                    #484039 ${displayedScore}%
-                )
-            `;
+            scoreElement.style.setProperty('--score', `${displayedScore}%`);
 
             if (progress < 1) {
                 scoreAnimationFrame = requestAnimationFrame(animateScore);
@@ -390,6 +380,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         updateLiveResult();
         resultBlock.hidden = false;
+        matchTest.querySelector(".match-quiz").hidden = true;
         resultBlock.scrollIntoView({ behavior: "smooth", block: "center" });
 
         nextButton.disabled = true;
@@ -430,6 +421,7 @@ document.addEventListener("DOMContentLoaded", () => {
         userAnswers = [];
 
         resultBlock.hidden = true;
+        matchTest.querySelector(".match-quiz").hidden = false;
         updateLiveResult();
 
         showQuestion();
