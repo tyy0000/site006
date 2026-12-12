@@ -2671,3 +2671,35 @@ a:focus-visible, button:focus-visible {
         grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
     }
 }
+
+/* Decorations are anchored to the word, not to the hero height. */
+.hero-word {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+}
+.hero-word .word-underline {
+    position: absolute;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    left: 0;
+    top: 82%;
+    pointer-events: none;
+}
+.hero-word .word-note {
+    position: absolute;
+    display: block;
+    width: 58px;
+    max-width: none;
+    height: auto;
+    left: calc(100% + 10px);
+    bottom: 45%;
+    pointer-events: none;
+}
+@media (min-width: 701px) {
+    .hero-word .word-note {
+        width: 78px;
+    }
+}
