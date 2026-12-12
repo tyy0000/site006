@@ -2715,3 +2715,11 @@ a:focus-visible, button:focus-visible {
     object-position: center 35%;
     border: 1px solid #d5ae70;
 }
+
+@media (max-width: 700px) {
+    .hero-best .word-note {
+        left: calc(100% + 6px);
+        right: auto;
+        bottom: 60%;
+    }
+}
