@@ -2685,21 +2685,33 @@ a:focus-visible, button:focus-visible {
     max-width: none;
     height: auto;
     left: 0;
-    top: 82%;
+    top: 65%;
     pointer-events: none;
 }
-.hero-word .word-note {
+.hero-best {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+}
+.hero-best .word-note {
     position: absolute;
     display: block;
     width: 58px;
     max-width: none;
     height: auto;
-    left: calc(100% + 10px);
-    bottom: 45%;
+    right: -12px;
+    bottom: 86%;
     pointer-events: none;
 }
 @media (min-width: 701px) {
-    .hero-word .word-note {
+    .hero-best .word-note {
         width: 78px;
     }
+}
+
+.support-avatar {
+    display: block;
+    object-fit: cover;
+    object-position: center 35%;
+    border: 1px solid #d5ae70;
 }
