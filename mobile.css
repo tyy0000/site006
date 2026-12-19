@@ -1,0 +1,55 @@
+body {background:#100d0a;color:#fff0d6}
+.header {padding:10px 5%;min-height:74px;background:#100d0a;border:0;box-shadow:none}
+.header h3 {font-size:clamp(21px,7vw,32px);color:#fff0d6}
+.header .menu-toggle {background:none;border:0;box-shadow:none}
+.menu-toggle span {width:27px}
+.ad-strip {padding:4px 3% 12px;background:#100d0a}
+.ad-strip .ad-carousel {border-radius:16px;overflow:hidden}
+.hero .love-meter,.hero .word-note,.wide-copy,.support-day,.compat-detail,.compatibility .match-quiz h2,.booking-kicker {display:none}
+main .hero {height:clamp(490px,148vw,720px);min-height:0;border:0}
+.hero .pngHero {object-position:77% center}
+.hero .pngHero2 {top:2%;right:1%;width:32vw}
+.hero .nameHero {top:34%;left:7%;width:75%;font-size:clamp(30px,9.3vw,49px);line-height:1.13;color:#fff1d8;text-shadow:0 2px 8px #000}
+.hero .hero-word {display:block;width:max-content}
+.hero-word:after {content:'.'}
+.hero .hero-buttons {inset:auto 8% 7%;flex-direction:column-reverse;align-items:center;gap:12px}
+.hero .hero-button:first-child {background:none;border:0;box-shadow:none;color:#fff6e9;text-decoration:underline;text-underline-offset:7px;min-height:40px;padding:4px;width:auto;font-weight:500}
+.hero .hero-button--outline,.compatibility .match-next,.booking .booking-actions a:first-child {width:100%;background:#f9e6c6;color:#171009;border:0;border-radius:21px;font:800 clamp(16px,5vw,21px)/1.2 Manrope,sans-serif;min-height:59px;opacity:1;justify-content:center;text-align:center;padding:12px;box-shadow:none}
+main .match-test.compatibility {display:flex;flex-direction:column;align-items:stretch;padding:44px 5.5% 66px;background:#100e0b;gap:26px}
+.compat-intro {text-align:center}
+.compat-intro h2 {font-size:11vw;margin:18px 0 24px}
+.compat-intro h2 em {display:inline}
+.compat-intro h2:after,.booking h2:after {content:'♡';display:inline-block;color:#ff211a;transform:rotate(15deg);margin-left:6px;font:bold 1em Georgia}
+.compat-intro > p:not(.compat-eyebrow) {max-width:none;color:#fff2de;font-size:16px}
+.compatibility .compat-sheet {padding:0;background:none;border:0;box-shadow:none;width:100%;max-width:none}
+.compatibility .match-progress-text {font-size:15px;letter-spacing:0;color:#ffebcb;text-transform:none}
+.compatibility .match-progress {height:5px;background:#585552}
+.compatibility .match-progress-fill {background:linear-gradient(90deg,red,#ffc399)}
+.compatibility .match-question {font-size:8vw;line-height:1.13;margin:32px 0}
+.compatibility .match-options {gap:12px;grid-template-columns:1fr}
+.compatibility .match-option {font-size:16px;border-color:#857c72;border-radius:17px;min-height:56px;gap:16px;color:#fff4e3}
+.compatibility .match-option:before {width:21px;height:21px;flex-basis:21px;border-color:#ffe8ca}
+.compatibility .match-next {margin-top:36px;font-size:22px}
+main .booking {background:linear-gradient(transparent 25%,#170d08 48%,#170d08fa 85%,#160b0577),url(booking-bg.webp) 22% top/auto 58% no-repeat,url(booking-bg.webp) center/cover;min-height:0;padding:100vw 5% 120px}
+.booking .booking-card {position:relative;background:none;border:0;box-shadow:none;padding:0;text-align:center;backdrop-filter:none;width:100%}
+.booking h2 {position:relative;font-size:9.6vw;line-height:1.12;text-transform:none;color:#fff0d8}
+.booking h2:after {position:absolute;right:4%;top:-.8em}
+.booking h2 span {font-style:italic;color:#efbc79}
+.booking .booking-joke {font-size:18px;margin:20px auto 30px}
+.booking .booking-actions {display:grid;gap:16px;margin:auto;width:92%}
+.booking .booking-actions a:last-child {border:1px solid #efbc79;background:transparent;color:#fff1df;border-radius:19px;font-size:16px}
+.support-widget {right:4%;bottom:max(16px,env(safe-area-inset-bottom))}
+.support-widget .support-panel {width:92vw;max-width:390px;max-height:74svh;overflow:auto;border-radius:22px}
+.support-person .support-avatar {width:48px;height:48px}
+.support-panel .support-bubble {font-size:16px;max-width:100%;line-height:1.45}
+.support-panel .support-note {font-size:14px}
+main .about {height:232vw;min-height:0;border:0;border-radius:0}
+.about .about-card {width:43vw;max-width:none}
+.about .card1 {left:3%;top:21%}
+.about .card2 {right:2%;top:23%;width:48vw}
+.about .card3 {left:5%;top:46%}
+.about .card4 {right:3%;top:43%}
+.about .card5 {left:24%;top:68%;width:54vw}
+.about .caption {font-size:4.4vw}
+.compatibility .match-next:disabled {background:#f9e6c6;color:#35281b;cursor:default}
+.hero .hero-buttons .hero-button:first-child {font-size:16px}
