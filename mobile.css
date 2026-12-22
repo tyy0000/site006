@@ -45,11 +45,25 @@ main .booking {background:linear-gradient(transparent 25%,#170d08 48%,#170d08fa 
 .support-panel .support-note {font-size:14px}
 main .about {height:232vw;min-height:0;border:0;border-radius:0}
 .about .about-card {width:43vw;max-width:none}
-.about .card1 {left:3%;top:21%}
-.about .card2 {right:2%;top:23%;width:48vw}
+.about .card1 {left:3%;top:24%}
+.about .card2 {right:2%;top:26%;width:48vw}
 .about .card3 {left:5%;top:46%}
-.about .card4 {right:3%;top:43%}
-.about .card5 {left:24%;top:68%;width:54vw}
-.about .caption {font-size:4.4vw}
+.about .card4 {right:3%;top:45%}
+.about .card5 {left:24%;top:69%;width:51vw}
+.about .caption {font-size:3.6vw;line-height:1;text-wrap:balance}
+.about .card1 .caption {left:14%;right:5%;bottom:11%}
+.about .card2 .caption {left:9%;right:7%;bottom:18%}
+.about .card3 .caption {bottom:15%;font-size:4vw}
+.about .card4 .caption {left:11%;right:6%;bottom:7%;font-size:3.35vw}
+.about .card5 .caption {left:12%;right:9%;bottom:12%;font-size:4vw}
+.hero .pngHero2 {top:8%;right:4%}
+.hero .hero-buttons {background:radial-gradient(ellipse,#0c0806ba,transparent 72%)}
+.support-widget:has(.support-panel[hidden]) {margin-bottom:var(--lift,0px)}
+.support-widget .support-panel {background:#171411;border-color:#bc945f88;box-shadow:0 12px 40px #0009}
+.support-panel .support-bubble {max-width:94%;font-size:15px;background:#392c21;border-radius:16px 16px 16px 4px}
+.support-panel .support-time {font-size:11px}
+.support-panel .support-reply {border-radius:16px;font-size:16px;background:linear-gradient(115deg,#ffe4b6,#e8b96f)}
+.support-panel .support-note {font-size:13px;margin-top:4px}
+.support-panel .support-heading {padding:13px 16px}
 .compatibility .match-next:disabled {background:#f9e6c6;color:#35281b;cursor:default}
 .hero .hero-buttons .hero-button:first-child {font-size:16px}

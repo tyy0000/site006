@@ -521,3 +521,26 @@ if ('IntersectionObserver' in window) {
   slides[current].classList.add('is-active');
  },7000);
 })();
+
+// Keep the floating chat clear of the main actions on small screens.
+(() => {
+  const widget = document.querySelector('.support-widget');
+  const actions = document.querySelectorAll('.hero-button--outline, .booking-actions, .match-next, .match-restart');
+  const mobile = matchMedia('(max-width: 700px)');
+  function placeChat() {
+    if (!mobile.matches) return;
+    const bottom = innerHeight - parseFloat(getComputedStyle(widget).bottom);
+    let lift = 0;
+    for (const action of actions) {
+      const rect = action.getBoundingClientRect();
+      if (rect.height && rect.top < bottom + 10 && rect.bottom > bottom - 64) {
+        lift = Math.max(lift, bottom - rect.top + 10);
+      }
+    }
+    widget.style.setProperty('--lift', lift + 'px');
+  }
+  window.addEventListener('scroll', placeChat, {passive:true});
+  window.addEventListener('resize', placeChat);
+  window.addEventListener('load', placeChat);
+  placeChat();
+})();
