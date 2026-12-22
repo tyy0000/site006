@@ -8,7 +8,7 @@ body {background:#100d0a;color:#fff0d6}
 .hero .love-meter,.hero .word-note,.wide-copy,.support-day,.compat-detail,.compatibility .match-quiz h2,.booking-kicker {display:none}
 main .hero {height:clamp(490px,148vw,720px);min-height:0;border:0}
 .hero .pngHero {object-position:77% center}
-.hero .pngHero2 {top:2%;right:1%;width:32vw}
+.hero .pngHero2 {top:12%;right:5.5%;width:32vw}
 .hero .nameHero {top:34%;left:7%;width:75%;font-size:clamp(30px,9.3vw,49px);line-height:1.13;color:#fff1d8;text-shadow:0 2px 8px #000}
 .hero .hero-word {display:block;width:max-content}
 .hero-word:after {content:'.'}
@@ -56,7 +56,6 @@ main .about {height:232vw;min-height:0;border:0;border-radius:0}
 .about .card3 .caption {bottom:15%;font-size:4vw}
 .about .card4 .caption {left:11%;right:6%;bottom:7%;font-size:3.35vw}
 .about .card5 .caption {left:12%;right:9%;bottom:12%;font-size:4vw}
-.hero .pngHero2 {top:8%;right:4%}
 .hero .hero-buttons {background:radial-gradient(ellipse,#0c0806ba,transparent 72%)}
 .support-widget:has(.support-panel[hidden]) {margin-bottom:var(--lift,0px)}
 .support-widget .support-panel {background:#171411;border-color:#bc945f88;box-shadow:0 12px 40px #0009}
