@@ -1,4 +1,4 @@
-# Svidate
+# site006
 
 Static HTML/CSS/JavaScript website. Published from main (root) using GitHub Pages.
 
