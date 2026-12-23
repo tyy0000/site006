@@ -57,7 +57,7 @@ main .about {height:232vw;min-height:0;border:0;border-radius:0}
 .about .card4 .caption {left:11%;right:6%;bottom:7%;font-size:3.35vw}
 .about .card5 .caption {left:12%;right:9%;bottom:12%;font-size:4vw}
 .hero .hero-buttons {background:radial-gradient(ellipse,#0c0806ba,transparent 72%)}
-.support-widget:has(.support-panel[hidden]) {margin-bottom:var(--lift,0px)}
+
 .support-widget .support-panel {background:#171411;border-color:#bc945f88;box-shadow:0 12px 40px #0009}
 .support-panel .support-bubble {max-width:94%;font-size:15px;background:#392c21;border-radius:16px 16px 16px 4px}
 .support-panel .support-time {font-size:11px}
@@ -73,4 +73,24 @@ main .about {height:232vw;min-height:0;border:0;border-radius:0}
   .interest-meter { z-index:1200; }
   .ad-pause { align-items:center; }
   .ad-pause-card { margin:auto; }
+}
+
+
+/* Keep the floating chat pinned above page content while scrolling. */
+@media (max-width: 700px) {
+  .support-widget {
+    position: fixed !important;
+    right: max(12px, env(safe-area-inset-right)) !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    z-index: 1400 !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  .support-launch {
+    position: relative;
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
