@@ -551,3 +551,89 @@ if ('IntersectionObserver' in window) {
   window.addEventListener('load', placeChat);
   placeChat();
 })();
+
+
+// Scroll-based interest meter and one-time end-of-page advertising reveal.
+(() => {
+  const meter = document.querySelector("#interest-meter");
+  const fill = document.querySelector("#interest-meter-fill");
+  const value = document.querySelector("#interest-meter-value");
+  const progress = document.querySelector("#interest-meter-progress");
+  const modal = document.querySelector("#ad-pause");
+  if (!meter || !fill || !value || !progress || !modal) return;
+
+  const closeButtons = modal.querySelectorAll(".ad-pause-close, .ad-pause-secondary, .ad-pause-backdrop");
+  let hasShown = false;
+  let previousFocus = null;
+  let ticking = false;
+
+  function closePause() {
+    if (modal.hidden) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("ad-pause-open");
+    window.setTimeout(() => { modal.hidden = true; }, 340);
+    if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+  }
+
+  function openPause() {
+    if (hasShown) return;
+    hasShown = true;
+    previousFocus = document.activeElement;
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+    meter.classList.add("is-hidden");
+    document.body.classList.add("ad-pause-open");
+    requestAnimationFrame(() => {
+      modal.classList.add("is-open");
+      const firstAction = modal.querySelector(".ad-pause-primary");
+      if (firstAction) firstAction.focus({ preventScroll: true });
+    });
+  }
+
+  function updateMeter() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const current = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    const percent = Math.min(100, Math.round((current / maxScroll) * 100));
+    fill.style.width = percent + "%";
+    value.textContent = percent + "%";
+    progress.setAttribute("aria-valuenow", String(percent));
+
+    const atBottom = current + window.innerHeight >= document.documentElement.scrollHeight - 28;
+    if (atBottom && !hasShown) openPause();
+    ticking = false;
+  }
+
+  function requestUpdate() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updateMeter);
+  }
+
+  closeButtons.forEach(button => button.addEventListener("click", closePause));
+  document.addEventListener("keydown", event => {
+    if (modal.hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closePause();
+    }
+    if (event.key === "Tab") {
+      const focusable = [...modal.querySelectorAll('a[href], button:not([disabled])')];
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+  window.addEventListener("load", requestUpdate, { once: true });
+  requestUpdate();
+})();
