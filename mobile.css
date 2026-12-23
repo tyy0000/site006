@@ -66,3 +66,11 @@ main .about {height:232vw;min-height:0;border:0;border-radius:0}
 .support-panel .support-heading {padding:13px 16px}
 .compatibility .match-next:disabled {background:#f9e6c6;color:#35281b;cursor:default}
 .hero .hero-buttons .hero-button:first-child {font-size:16px}
+
+
+/* Fixed interest meter and the final full-screen ad pause */
+@media(max-width:700px) {
+  .interest-meter { z-index:1200; }
+  .ad-pause { align-items:center; }
+  .ad-pause-card { margin:auto; }
+}
