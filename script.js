@@ -1,3 +1,10 @@
+// Измени текст в кавычках для всех ссылок на Telegram.
+const telegramMessage = "Привет! Сайт — бомба. Бери меня замуж! Хотя ладно, давай сначала кофе ☕️";
+
+document.querySelectorAll('a[href="https://t.me/eufrest"]').forEach(link => {
+    link.search = "?text=" + encodeURIComponent(telegramMessage);
+});
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const questions = [
