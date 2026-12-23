@@ -9,83 +9,83 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const questions = [
         {
-            question: "Как выглядит твоё идеальное свидание?",
+            question: "Мы договорились встретиться, но пошёл дождь. Твой план?",
             category: "dates",
             answers: [
-                { text: "Уютный вечер дома", points: 3 },
-                { text: "Романтический ужин", points: 4 },
-                { text: "Спонтанное приключение", points: 2 },
-                { text: "Прогулка по городу", points: 4 }
+                { text: "Найдём уютное место и переждём", points: 4 },
+                { text: "Гулять! Дождь добавит атмосферу", points: 3 },
+                { text: "Перенесём, комфорт важнее", points: 2 },
+                { text: "Спонтанно придумаем что-нибудь ещё", points: 4 }
             ]
         },
         {
-            question: "Если я опоздаю на пять минут, ты…",
+            question: "В разговоре внезапно повисла пауза. Что дальше?",
             category: "communication",
             answers: [
-                { text: "Закажу себе кофе", points: 4 },
-                { text: "Напишу «ты где?»", points: 3 },
-                { text: "Уйду в закат", points: 1 },
-                { text: "Тоже опоздаю", points: 3 }
+                { text: "Улыбнусь — тишина тоже нормальна", points: 4 },
+                { text: "Спрошу что-нибудь неожиданное", points: 4 },
+                { text: "Спасу ситуацию смешной историей", points: 3 },
+                { text: "Начну обсуждать меню", points: 2 }
             ]
         },
         {
-            question: "Что важнее в отношениях?",
+            question: "Какой маленький знак внимания приятнее?",
             category: "values",
             answers: [
-                { text: "Честность", points: 4 },
-                { text: "Чувство юмора", points: 4 },
-                { text: "Личное пространство", points: 4 },
-                { text: "Красивые фотографии", points: 2 }
+                { text: "Запомнил(а), что я люблю", points: 4 },
+                { text: "Написал(а), чтобы узнать, как день", points: 3 },
+                { text: "Принёс(ла) любимый кофе", points: 4 },
+                { text: "Предложил(а) помощь без просьбы", points: 4 }
             ]
         },
         {
-            question: "Как проведём свободную субботу?",
+            question: "Освободился целый вечер. Чем займёмся?",
             category: "interests",
             answers: [
-                { text: "Поедем в новое место", points: 4 },
-                { text: "Кино и вкусная еда", points: 4 },
-                { text: "Будем спать до обеда", points: 3 },
-                { text: "Пойдём по магазинам", points: 2 }
+                { text: "Исследуем новое место в городе", points: 4 },
+                { text: "Фильм, еда и уют", points: 3 },
+                { text: "Сделаем что-нибудь спонтанное", points: 4 },
+                { text: "Каждый своим делом, но рядом", points: 3 }
             ]
         },
         {
-            question: "Как относишься к глупым шуткам?",
+            question: "Тебе прислали очень плохую шутку. Твоя реакция?",
             category: "communication",
             answers: [
-                { text: "Смеюсь даже над плохими", points: 4 },
-                { text: "Отвечаю ещё хуже", points: 4 },
-                { text: "Терплю из вежливости", points: 2 },
-                { text: "Каким шуткам?", points: 1 }
+                { text: "Отвечу ещё хуже", points: 4 },
+                { text: "Поставлю честную оценку от 1 до 10", points: 3 },
+                { text: "Засмеюсь просто за старание", points: 4 },
+                { text: "Сохраню её для мести", points: 3 }
             ]
         },
         {
-            question: "Кто выбирает место свидания?",
+            question: "Вы выбираете место для следующей встречи. Как лучше?",
             category: "dates",
             answers: [
-                { text: "Ты удивишь меня", points: 4 },
-                { text: "Решим вместе", points: 4 },
-                { text: "Я всё организую", points: 3 },
-                { text: "Подбросим монетку", points: 3 }
+                { text: "Выберем вместе", points: 4 },
+                { text: "Удиви меня своим вариантом", points: 3 },
+                { text: "Я предложу пару мест на выбор", points: 4 },
+                { text: "Монетка решит нашу судьбу", points: 2 }
             ]
         },
         {
-            question: "Что делать, если планы внезапно поменялись?",
+            question: "Что для тебя важнее всего, когда узнаёшь человека?",
             category: "values",
             answers: [
-                { text: "Придумаем новые", points: 4 },
-                { text: "Обсудим спокойно", points: 4 },
-                { text: "Буду немного ворчать", points: 2 },
-                { text: "Отменю всё", points: 1 }
+                { text: "Можно быть собой, без масок", points: 4 },
+                { text: "Есть о чём говорить и смеяться", points: 3 },
+                { text: "Уважаем границы друг друга", points: 4 },
+                { text: "Поступки совпадают со словами", points: 4 }
             ]
         },
         {
-            question: "И последний вопрос: второе свидание?",
+            question: "Допустим, первое свидание прошло хорошо. Что дальше?",
             category: "interests",
             answers: [
-                { text: "Да, если будет искра", points: 4 },
-                { text: "Сначала переживём первое", points: 4 },
-                { text: "Если будет вкусная еда", points: 3 },
-                { text: "Посмотрим по настроению", points: 3 }
+                { text: "Сразу обсудим, куда пойдём во второй раз", points: 4 },
+                { text: "Напишу, когда доберусь домой", points: 4 },
+                { text: "Не буду торопить события", points: 3 },
+                { text: "Отправлю мем, который напомнил о встрече", points: 4 }
             ]
         }
     ];
@@ -272,28 +272,33 @@ document.addEventListener("DOMContentLoaded", () => {
             resultDescription.textContent =
                 `Ответов: ${answered} из ${questions.length}. Совместимость обновляется.`;
 
-        } else if (targetScore >= 85) {
+        } else if (targetScore >= 88) {
 
             resultDescription.textContent =
-                "Кажется, у нас есть повод встретиться!";
+                "Кажется, мы легко найдём общий язык. Проверим за чашкой кофе?";
 
-        } else if (targetScore >= 65) {
+        } else if (targetScore >= 76) {
 
             resultDescription.textContent =
-                "Неплохо! Первое свидание всё решит.";
+                "У нас много точек соприкосновения. Звучит как начало хорошей истории.";
+
+        } else if (targetScore >= 63) {
+
+            resultDescription.textContent =
+                "Есть интересные различия — будет о чём поговорить при встрече.";
 
         } else {
 
             resultDescription.textContent =
-                "Противоположности тоже притягиваются 😉";
+                "Не всё обязано совпадать. Иногда самое интересное — узнавать новое друг о друге 😉";
 
         }
 
         if (resultNote) {
 
             resultNote.textContent = answered === questions.length
-                ? "Шуточный тест для знакомства, а не научная оценка совместимости."
-                : "Предварительный результат по выбранным ответам.";
+                ? "Это не научный прогноз, а маленький повод узнать друг друга. Настоящая химия проверяется только вживую ☕"
+                : "Ответь на все вопросы — и посмотрим, сколько у нас совпадений.";
 
         }
 
@@ -528,30 +533,6 @@ if ('IntersectionObserver' in window) {
   slides[current].classList.add('is-active');
  },7000);
 })();
-
-// Keep the floating chat clear of the main actions on small screens.
-(() => {
-  const widget = document.querySelector('.support-widget');
-  const actions = document.querySelectorAll('.hero-button--outline, .booking-actions, .match-next, .match-restart');
-  const mobile = matchMedia('(max-width: 700px)');
-  function placeChat() {
-    if (!mobile.matches) return;
-    const bottom = innerHeight - parseFloat(getComputedStyle(widget).bottom);
-    let lift = 0;
-    for (const action of actions) {
-      const rect = action.getBoundingClientRect();
-      if (rect.height && rect.top < bottom + 10 && rect.bottom > bottom - 64) {
-        lift = Math.max(lift, bottom - rect.top + 10);
-      }
-    }
-    widget.style.setProperty('--lift', lift + 'px');
-  }
-  window.addEventListener('scroll', placeChat, {passive:true});
-  window.addEventListener('resize', placeChat);
-  window.addEventListener('load', placeChat);
-  placeChat();
-})();
-
 
 // Scroll-based interest meter and one-time end-of-page advertising reveal.
 (() => {
